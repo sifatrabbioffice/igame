@@ -1,0 +1,103 @@
+[gd_scene load_steps=11 format=3 uid="uid://mgp02mkor0at"]
+
+[ext_resource type="PackedScene" uid="uid://hwjpn3a56wrl" path="res://Scripts/cotroller.tscn" id="2_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://6d14qdh210ea" path="res://Texture/rocky_trail_02_diff_4k.jpg" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://ckudr8chj1kgo" path="res://player.tscn" id="2_noarx"]
+[ext_resource type="Texture2D" uid="uid://bopkal0pyi875" path="res://Texture/stone_tiles_02_diff_4k.jpg" id="3_tlwt5"]
+
+[sub_resource type="GDScript" id="GDScript_a202f"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	print(\"how to use\")
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	print(\"how to useing\")
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+transparency = 1
+albedo_texture = ExtResource("2_fj7yv")
+uv1_scale = Vector3(175, 175, 175)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+shading_mode = 0
+albedo_texture = ExtResource("3_tlwt5")
+uv1_scale = Vector3(18.6, 4.24, 2.12)
+
+[sub_resource type="Environment" id="Environment_a202f"]
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+
+[node name="Node3D" type="Node3D" unique_id=1546945883]
+script = SubResource("GDScript_a202f")
+
+[node name="Player" parent="." unique_id=2004936880 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+
+[node name="Cotroller" parent="Node3D" unique_id=1674767298 instance=ExtResource("2_aqk2v")]
+
+[node name="CSGBox3D_Floor" type="CSGBox3D" parent="." unique_id=1508102981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+calculate_tangents = false
+use_collision = true
+size = Vector3(500, 0.78, 500)
+material = SubResource("StandardMaterial3D_ground")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=667501544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745, 27.705, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=222698196]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 200, 500)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1867738347]
+environment = SubResource("Environment_a202f")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+transform = Transform3D(500, 0, 0, 0, 10, 0, 0, 0, 1, 0, 5.39, 250)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallNorth"]
+shape = SubResource("BoxShape3D_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallNorth"]
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+transform = Transform3D(500, 0, 0, 0, 10, 0, 0, 0, 1, 0, 5.39, -250)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallSouth"]
+shape = SubResource("BoxShape3D_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallSouth"]
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 500, 250, 5.39, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallEast"]
+shape = SubResource("BoxShape3D_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallEast"]
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 500, -250, 5.39, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallWest"]
+shape = SubResource("BoxShape3D_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallWest"]
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall")
