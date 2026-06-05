@@ -2,15 +2,15 @@ name: "Godot iOS IPA Build for igame"
 
 on:
   push:
-    branches: [ "main" ] # আপনার প্রধান ব্রাঞ্চের নাম main না হয়ে master হলে এখানে master লিখুন
-  workflow_dispatch: # এর মাধ্যমে আপনি গিটহাব ওয়েবসাইট থেকে ম্যানুয়ালিও বিল্ড স্টার্ট করতে পারবেন
+    branches: [ "main" ]
+  workflow_dispatch:
 
 env:
-  GODOT_VERSION: "4.3" # আপনার প্রোজেক্টের Godot ভার্সন (যেমন: ৪.৩)
+  GODOT_VERSION: "4.3"
 
 jobs:
   build-ios:
-    runs-on: macos-latest # iOS কম্পাইল করার জন্য অ্যাপলের ম্যাক ওএস রানার লাগবে
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Source Code
@@ -41,16 +41,15 @@ jobs:
       - name: Compile and Generate Unsigned IPA
         run: |
           cd build/ios
-          # কোনো অফিসিয়াল সার্টিফিকেট (Apple Developer Account) ছাড়াই বিল্ড করার কমান্ড
           xcodebuild -project project.xcodeproj -scheme "project" -configuration Release -sdk iphoneos -allowProvisioningUpdates CODE_SIGNING_ALLOWED=NO OBJROOT=$PWD/build SYMROOT=$PWD/build
           
-          # কম্পাইল হওয়া .app ফাইলকে .ipa ফরম্যাটে রূপান্তর
           mkdir -p Payload
           mv build/Release-iphoneos/*.app Payload/
           zip -r ../../igame.ipa Payload/
 
+      # এখানে ভুলটি সংশোধন করা হয়েছে (actions/upload-artifact@v4)
       - name: Upload IPA Artifact
-        uses: actions/artifacts@v4
+        uses: actions/upload-artifact@v4
         with:
           name: igame-ios-build
           path: igame.ipa
