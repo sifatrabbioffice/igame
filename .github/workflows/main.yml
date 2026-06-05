@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  GODOT_VERSION: "4.3"
+  # আপনার গেমের সঠিক ভার্সন অনুযায়ী এটি পরিবর্তন করা হয়েছে
+  GODOT_VERSION: "4.4" 
 
 jobs:
   build-ios:
@@ -47,7 +48,6 @@ jobs:
           mv build/Release-iphoneos/*.app Payload/
           zip -r ../../igame.ipa Payload/
 
-      # এখানে ভুলটি সংশোধন করা হয়েছে (actions/upload-artifact@v4)
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
